@@ -3,725 +3,595 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rohit Jha | Full-Stack Web Developer</title>
-  <meta name="description" content="Portfolio of Rohit Jha — Full-Stack Web Developer pursuing M.Sc. Computer Science, building production web apps with JavaScript (ES6+), React.js, Tailwind CSS, Node.js, and Cloud Firestore." />
+  <title>Rohit Jha — Full-Stack Web Developer</title>
+  <meta name="description" content="Rohit Jha — Full-Stack Web Developer pursuing M.Sc. Computer Science, specializing in React.js, JavaScript (ES6+), Tailwind CSS, Node.js, and Cloud Firestore." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            dark: '#08090d',
-            surface: '#11131b',
-            surfaceLight: '#171a26',
-            gold: '#ffbd39',
-            goldHover: '#e5a524',
+            accent: '#4f46e5',
+            accentHover: '#4338ca',
           }
         }
       }
     }
   </script>
   <style>
-    body {
-      background-color: #08090d;
-      color: #e5e7eb;
+    .dot-pattern {
+      background-image: radial-gradient(rgba(100, 116, 139, 0.22) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
-    .grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 48px 48px;
+    .dark .dot-pattern {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
     }
-    /* Spotlight hover glow on cards */
-    .spotlight-card {
-      position: relative;
-      overflow: hidden;
+    .bento-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .spotlight-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(500px circle at var(--x, 50%) var(--y, 50%), rgba(255, 189, 57, 0.12), transparent 45%);
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-    .spotlight-card:hover::before {
-      opacity: 1;
-    }
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .cursor-blink {
-      animation: blink 1s step-end infinite;
-    }
-    @keyframes blink {
-      50% { opacity: 0; }
+    .bento-card:hover {
+      transform: translateY(-3px);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-gold selection:text-black">
+<body class="bg-[#fafafa] text-slate-900 dark:bg-[#09090b] dark:text-slate-100 antialiased selection:bg-indigo-600 selection:text-white transition-colors duration-300">
 
-  <!-- FLOATING GLASS NAVBAR -->
-  <header class="fixed top-4 inset-x-0 z-50 px-4">
-    <div class="max-w-5xl mx-auto bg-surface/80 backdrop-blur-xl border border-white/10 rounded-full px-5 h-14 flex items-center justify-between shadow-2xl">
-      <a href="#home" class="flex items-center gap-2.5 text-base font-extrabold tracking-tight text-white">
-        <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
-        <span>Rohit <span class="text-gold">Jha</span></span>
+  <!-- TOP MINIMAL GLASS NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/80 dark:bg-[#09090b]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm font-mono">RJ</span>
+        <span>Rohit Jha</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-gray-300">
-        <a href="#home" class="nav-link hover:text-gold transition">Home</a>
-        <a href="#about" class="nav-link hover:text-gold transition">About</a>
-        <a href="#projects" class="nav-link hover:text-gold transition">Projects</a>
-        <a href="#experience" class="nav-link hover:text-gold transition">Experience</a>
-        <a href="#education" class="nav-link hover:text-gold transition">Education</a>
-        <a href="#contact" class="nav-link hover:text-gold transition">Contact</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-zinc-400">
+        <a href="#projects" class="hover:text-indigo-600 dark:hover:text-white transition">Projects</a>
+        <a href="#experience" class="hover:text-indigo-600 dark:hover:text-white transition">Experience</a>
+        <a href="#skills" class="hover:text-indigo-600 dark:hover:text-white transition">Skills</a>
+        <a href="#education" class="hover:text-indigo-600 dark:hover:text-white transition">Education</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <button onclick="copyEmail()" title="Copy Email" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-gray-300 transition">
-          <i class="fa-regular fa-copy text-gold"></i> rkjha7281@gmail.com
+        <!-- Command Palette Trigger -->
+        <button onclick="toggleCmd()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs text-slate-500 dark:text-zinc-400 hover:border-indigo-500 transition">
+          <i class="fa-solid fa-magnifying-glass text-[11px]"></i>
+          <span>Quick Menu</span>
+          <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-zinc-800 rounded border border-slate-200 dark:border-zinc-700">Ctrl K</kbd>
         </button>
-        <a href="#contact" class="px-4 py-1.5 rounded-full bg-gold text-black font-bold text-xs hover:bg-goldHover transition">
-          Let's talk
+
+        <!-- Dark / Light Theme Toggle -->
+        <button onclick="toggleTheme()" aria-label="Toggle Theme" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center justify-center text-slate-700 dark:text-zinc-300 hover:border-indigo-500 transition">
+          <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+        </button>
+
+        <a href="#contact" class="px-4 py-2 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-black font-semibold text-xs hover:opacity-90 transition">
+          Let's Talk
         </a>
       </div>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section id="home" class="grid-bg relative min-h-screen pt-28 pb-20 flex items-center overflow-hidden">
-    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[650px] h-[340px] bg-gold/10 rounded-full blur-3xl"></div>
-
-    <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-12 gap-10 items-center w-full">
-      <!-- Left Hero Content -->
-      <div class="lg:col-span-7 space-y-5">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-gold/30 text-gold text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Available for Full-Stack &amp; Remote Roles
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-white leading-[1.12] tracking-tight">
-          Building fast, cloud-backed web apps as a <span class="text-gold">Full-Stack Developer.</span>
-        </h1>
-
-        <p class="text-gray-400 text-sm sm:text-base max-w-xl leading-relaxed">
-          I'm <strong class="text-white">Rohit Jha</strong> — pursuing a First-Year <strong class="text-white">M.Sc. in Computer Science</strong> with <strong class="text-white">2+ years of hands-on experience</strong> delivering production websites and educational portals for <strong class="text-white">Anand Netralaya</strong> and <strong class="text-white">Roshan Academy</strong>.
-        </p>
-
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#projects" class="px-6 py-3 rounded-xl bg-gold text-black font-bold text-xs sm:text-sm hover:bg-goldHover transition shadow-lg shadow-gold/20">
-            Explore Projects <i class="fa-solid fa-arrow-down ml-1.5"></i>
-          </a>
-          <a href="Rohit.pdf" download class="px-5 py-3 rounded-xl bg-surface border border-white/15 text-white font-semibold text-xs sm:text-sm hover:border-gold hover:text-gold transition">
-            <i class="fa-solid fa-file-arrow-down mr-2 text-gold"></i>Download Resume
-          </a>
-          <a href="https://github.com/RJ7281" target="_blank" rel="noopener" aria-label="GitHub" class="w-11 h-11 rounded-xl bg-surface border border-white/15 text-white hover:border-gold hover:text-gold flex items-center justify-center transition">
-            <i class="fa-brands fa-github text-lg"></i>
-          </a>
-          <a href="https://linkedin.com/in/rohit-jha7281" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-11 h-11 rounded-xl bg-surface border border-white/15 text-white hover:border-gold hover:text-gold flex items-center justify-center transition">
-            <i class="fa-brands fa-linkedin-in text-lg"></i>
-          </a>
-        </div>
-
-        <!-- Bento Metrics Strip -->
-        <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg">
-          <div class="spotlight-card bg-surface border border-white/10 rounded-xl p-4">
-            <p class="text-2xl font-extrabold text-gold">2+</p>
-            <p class="text-[11px] text-gray-400 mt-0.5">Years Experience</p>
-          </div>
-          <div class="spotlight-card bg-surface border border-white/10 rounded-xl p-4">
-            <p class="text-2xl font-extrabold text-gold">3+</p>
-            <p class="text-[11px] text-gray-400 mt-0.5">Live Client Platforms</p>
-          </div>
-          <div class="spotlight-card bg-surface border border-white/10 rounded-xl p-4">
-            <p class="text-2xl font-extrabold text-gold">95+</p>
-            <p class="text-[11px] text-gray-400 mt-0.5">Lighthouse Speed</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Hero Visual: Portrait + Live Interactive Terminal Card -->
-      <div class="lg:col-span-5 space-y-4">
-        <!-- Portrait Card -->
-        <div class="relative rounded-2xl overflow-hidden border border-gold/40 bg-surface shadow-2xl">
-          <img
-            src="profile.png"
-            alt="Rohit Jha — Full-Stack Web Developer"
-            class="w-full h-[330px] object-cover object-top"
-          />
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark via-dark/80 to-transparent p-4 flex items-center justify-between">
-            <div>
-              <p class="text-sm font-bold text-white">Rohit Jha</p>
-              <p class="text-[11px] text-gold">Full-Stack Web Developer</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-dark/90 border border-white/15 text-[11px] text-gray-200">
-              <i class="fa-solid fa-location-dot text-gold mr-1"></i>Virar, MH
-            </span>
-          </div>
-        </div>
-
-        <!-- Live Animated Terminal Card (Inspired by video_1.webm) -->
-        <div class="bg-surface border border-white/10 rounded-2xl p-4 shadow-xl font-mono text-xs">
-          <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/10">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-              <span class="ml-2 text-[11px] text-gray-400">~/rohit-jha — deploy</span>
-            </div>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">● LIVE</span>
-          </div>
-          <div id="terminal-output" class="space-y-1.5 text-[11px] leading-relaxed text-gray-300 min-h-[104px]"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT & BENTO TECH STACK -->
-  <section id="about" class="py-20 border-t border-white/5 reveal">
+  <!-- BENTO HERO SECTION -->
+  <section id="home" class="dot-pattern pt-12 pb-20">
     <div class="max-w-6xl mx-auto px-5">
-      <div class="mb-10">
-        <span class="text-xs font-mono uppercase tracking-widest text-gold">01. About &amp; Capabilities</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Engineering clean interfaces &amp; reliable backends.</h2>
-      </div>
+      <div class="grid lg:grid-cols-12 gap-5">
 
-      <!-- Bento Grid -->
-      <div class="grid md:grid-cols-12 gap-5">
-        <!-- Bio Card -->
-        <div class="spotlight-card md:col-span-7 bg-surface border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-          <div class="space-y-3">
-            <h3 class="text-lg font-bold text-white">Who I Am</h3>
-            <p class="text-sm text-gray-300 leading-relaxed">
-              I am a Full-Stack Web Developer based in <strong class="text-white">Virar, Maharashtra</strong>, currently pursuing a First-Year <strong class="text-white">M.Sc. in Computer Science</strong> at the University of Mumbai (CDOE).
-            </p>
-            <p class="text-sm text-gray-400 leading-relaxed">
-              Over the past <strong class="text-white">2+ years</strong>, I have built and deployed production web systems for clients—including <strong class="text-white">Anand Netralaya</strong> and <strong class="text-white">Roshan Academy</strong>—and completed software engineering internships where I improved database accuracy by <strong class="text-gold">40%</strong> and front-end delivery speed by <strong class="text-gold">25%</strong>.
+        <!-- Main Intro Bento Tile (7 cols) -->
+        <div class="bento-card lg:col-span-7 bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-3xl p-7 sm:p-10 shadow-sm flex flex-col justify-between">
+          <div class="space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              Open to Full-Stack &amp; Remote Opportunities
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
+              Full-Stack Web Developer building <span class="bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text text-transparent">fast, cloud-backed</span> digital products.
+            </h1>
+
+            <p class="text-slate-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
+              Hi, I'm <strong class="text-slate-900 dark:text-white">Rohit Jha</strong> — pursuing a First-Year <strong class="text-slate-900 dark:text-white">M.Sc. in Computer Science</strong> with <strong class="text-slate-900 dark:text-white">2+ years of experience</strong> shipping production web portals and automation tools for healthcare and education clients.
             </p>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-6 mt-6 border-t border-white/10 text-xs">
-            <div>
-              <p class="text-gray-500">Current Study</p>
-              <p class="font-semibold text-white mt-0.5">M.Sc. CS (1st Year)</p>
-            </div>
-            <div>
-              <p class="text-gray-500">Work Mode</p>
-              <p class="font-semibold text-emerald-400 mt-0.5">Immediate / Remote</p>
-            </div>
-            <div>
-              <p class="text-gray-500">Languages</p>
-              <p class="font-semibold text-white mt-0.5">English, Hindi, Marathi</p>
-            </div>
+          <div class="flex flex-wrap items-center gap-3 pt-8">
+            <a href="#projects" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-indigo-600/20 transition">
+              View Client Work <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </a>
+            <a href="Rohit_Jha_ATS_Resume.pdf" download class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-900 dark:text-white font-semibold text-xs sm:text-sm transition">
+              <i class="fa-solid fa-download mr-1.5 text-indigo-600 dark:text-indigo-400"></i>Download Resume
+            </a>
+            <a href="https://github.com/RJ7281" target="_blank" rel="noopener" aria-label="GitHub" class="w-11 h-11 rounded-xl border border-slate-200 dark:border-zinc-800 hover:border-indigo-500 flex items-center justify-center text-slate-700 dark:text-zinc-300 transition">
+              <i class="fa-brands fa-github text-lg"></i>
+            </a>
+            <a href="https://linkedin.com/in/rohit-jha7281" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-11 h-11 rounded-xl border border-slate-200 dark:border-zinc-800 hover:border-indigo-500 flex items-center justify-center text-slate-700 dark:text-zinc-300 transition">
+              <i class="fa-brands fa-linkedin-in text-lg"></i>
+            </a>
           </div>
         </div>
 
-        <!-- Core Services Bento Card -->
-        <div class="spotlight-card md:col-span-5 bg-surface border border-white/10 rounded-2xl p-6 sm:p-7 space-y-4">
-          <h3 class="text-lg font-bold text-white">What I Build</h3>
-          <div class="space-y-3">
-            <div class="p-3.5 rounded-xl bg-dark/80 border border-white/5 flex items-start gap-3">
-              <i class="fa-solid fa-layer-group text-gold mt-1"></i>
-              <div>
-                <p class="text-xs font-bold text-white">Full-Stack Web Applications</p>
-                <p class="text-[11px] text-gray-400 mt-0.5">End-to-end portals with authentication, real-time Firestore sync, and admin dashboards.</p>
-              </div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-dark/80 border border-white/5 flex items-start gap-3">
-              <i class="fa-solid fa-mobile-screen-button text-gold mt-1"></i>
-              <div>
-                <p class="text-xs font-bold text-white">High-Speed Responsive Websites</p>
-                <p class="text-[11px] text-gray-400 mt-0.5">SEO-friendly, mobile-first business and clinical sites scoring 95+ on Lighthouse.</p>
-              </div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-dark/80 border border-white/5 flex items-start gap-3">
-              <i class="fa-solid fa-database text-gold mt-1"></i>
-              <div>
-                <p class="text-xs font-bold text-white">API &amp; Database Optimization</p>
-                <p class="text-[11px] text-gray-400 mt-0.5">Structured CRUD endpoints, SQLite/Firestore schemas, and automated data validation.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tech Stack Full-Width Bento Row -->
-        <div class="spotlight-card md:col-span-12 bg-surface border border-white/10 rounded-2xl p-6 grid md:grid-cols-3 gap-6">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-gold mb-3"><i class="fa-solid fa-code mr-1.5"></i> Frontend</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">React.js</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">JavaScript (ES6+)</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">Tailwind CSS</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">HTML5</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">CSS3</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">Bootstrap</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">jQuery</span>
+        <!-- Right Column Bento Stack (5 cols) -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-5">
+          <!-- Portrait Card (2 cols wide) -->
+          <div class="bento-card col-span-2 bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-3xl p-4 shadow-sm flex items-center gap-4">
+            <img
+              src="profile.png"
+              alt="Rohit Jha"
+              class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover object-top border border-slate-200 dark:border-zinc-700 shrink-0"
+            />
+            <div class="space-y-1">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold">Developer Profile</span>
+              <h2 class="text-xl font-bold">Rohit Jha</h2>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">M.Sc. CS (1st Year) • University of Mumbai</p>
+              <p class="text-xs text-slate-600 dark:text-zinc-300 pt-1">
+                <i class="fa-solid fa-location-dot text-indigo-600 dark:text-indigo-400 mr-1"></i> Virar, Maharashtra, India
+              </p>
             </div>
           </div>
 
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-gold mb-3"><i class="fa-solid fa-server mr-1.5"></i> Backend &amp; Databases</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">Node.js</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">Cloud Firestore</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">Firebase Realtime DB</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">SQLite</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">RESTful APIs</span>
+          <!-- Metric Tile 1 -->
+          <div class="bento-card bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-3xl p-5 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-rocket"></i>
             </div>
+            <p class="text-2xl sm:text-3xl font-extrabold">3+</p>
+            <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Live Client Platforms</p>
           </div>
 
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-gold mb-3"><i class="fa-solid fa-screwdriver-wrench mr-1.5"></i> Tools &amp; Workflow</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">Git &amp; GitHub</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">Vercel</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">VS Code</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">Cross-Browser QA</span>
-              <span class="px-3 py-1.5 rounded-lg bg-dark border border-white/10 text-xs text-gray-200">Performance Tuning</span>
+          <!-- Metric Tile 2 -->
+          <div class="bento-card bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-3xl p-5 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-cyan-50 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-3">
+              <i class="fa-solid fa-gauge-high"></i>
             </div>
+            <p class="text-2xl sm:text-3xl font-extrabold">95+</p>
+            <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Lighthouse Speed</p>
+          </div>
+
+          <!-- Mini Live Terminal Tile (2 cols wide) -->
+          <div class="bento-card col-span-2 bg-slate-900 dark:bg-zinc-950 text-slate-200 border border-slate-800 rounded-3xl p-5 font-mono text-xs shadow-sm">
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 text-[11px] text-slate-400">stack.config.json</span>
+              </div>
+              <span class="text-[10px] text-emerald-400">● READY</span>
+            </div>
+            <p class="text-indigo-400">$ rohit --core-stack</p>
+            <p class="text-slate-300 mt-1">["React.js", "JavaScript ES6+", "Tailwind CSS", "Node.js", "Cloud Firestore", "SQLite"]</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FEATURED PROJECTS SECTION WITH CASE-STUDY MODAL -->
-  <section id="projects" class="py-20 border-t border-white/5 reveal">
+  <!-- FEATURED PROJECTS (HORIZONTAL EDITORIAL SHOWCASE) -->
+  <section id="projects" class="py-20 border-t border-slate-200/80 dark:border-zinc-800/80">
     <div class="max-w-6xl mx-auto px-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
         <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-gold">02. Selected Work</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Featured <span class="text-gold">Projects</span></h2>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Selected Work</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Featured Projects</h2>
         </div>
 
         <div class="flex flex-wrap gap-2">
-          <button onclick="filterProjects('all', this)" class="filter-btn px-4 py-2 rounded-xl bg-gold text-black font-bold text-xs transition">All (4)</button>
-          <button onclick="filterProjects('client', this)" class="filter-btn px-4 py-2 rounded-xl bg-surface border border-white/10 text-gray-300 font-medium text-xs hover:border-gold transition">Live Client Work</button>
-          <button onclick="filterProjects('ui', this)" class="filter-btn px-4 py-2 rounded-xl bg-surface border border-white/10 text-gray-300 font-medium text-xs hover:border-gold transition">Frontend UI</button>
+          <button onclick="filterProjects('all', this)" class="filter-btn px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs transition">All (5)</button>
+          <button onclick="filterProjects('client', this)" class="filter-btn px-4 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300 font-medium text-xs hover:border-indigo-500 transition">Client Work (3)</button>
+          <button onclick="filterProjects('ui', this)" class="filter-btn px-4 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300 font-medium text-xs hover:border-indigo-500 transition">Frontend UI (2)</button>
         </div>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Project 1 -->
-        <article data-category="client" class="project-card spotlight-card bg-surface border border-gold/30 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full bg-gold/15 text-gold text-[11px] font-bold uppercase tracking-wider">
-                <i class="fa-solid fa-circle-dot mr-1"></i> Live Client App
-              </span>
-              <span class="text-xs font-mono text-emerald-400">70% Time Saved</span>
+      <div class="space-y-6">
+        <!-- Project 1: Anand Netralaya -->
+        <article data-category="client" class="project-card bento-card bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-sm grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-8 space-y-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold uppercase">Live Client Website</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold">95+ Lighthouse Score</span>
             </div>
-            <h3 class="text-xl font-bold text-white">Roshan Academy Tracker</h3>
-            <p class="text-sm text-gray-300 mt-2.5 leading-relaxed">
-              Full-stack MCQ Quiz &amp; Attendance Web Application built with Cloud Firestore, Tailwind CSS, and JavaScript—automating attendance logging and online assessments for <strong class="text-white">100+ students</strong>.
+            <h3 class="text-2xl font-bold">Anand Netralaya Clinical Web Portal</h3>
+            <p class="text-slate-600 dark:text-zinc-400 text-sm leading-relaxed">
+              Official production website for Super Specialty Eye Hospital deployed on Vercel. Features responsive specialty eye-care service pages, doctor directories, and sub-2-second load times.
             </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between flex-wrap gap-3">
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-gray-300">
-              <span class="px-2.5 py-1 rounded-md bg-dark border border-white/10">Cloud Firestore</span>
-              <span class="px-2.5 py-1 rounded-md bg-dark border border-white/10">Tailwind CSS</span>
-              <span class="px-2.5 py-1 rounded-md bg-dark border border-white/10">JavaScript</span>
+            <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">HTML5</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">CSS3</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Vercel</span>
             </div>
-            <button onclick="openCaseStudy('roshan')" class="text-xs font-bold text-gold hover:underline">
-              Case Study <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </div>
+          <div class="md:col-span-4 flex flex-wrap md:justify-end gap-2.5">
+            <button onclick="openModal('anand')" class="px-4 py-3 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold text-xs hover:border-indigo-500 transition">
+              Architecture
             </button>
+            <a href="https://anand-netralaya-henna.vercel.app/" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition">
+              Visit Live Site <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+            </a>
           </div>
         </article>
 
-        <!-- Project 2 -->
-        <article data-category="client" class="project-card spotlight-card bg-surface border border-gold/30 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full bg-gold/15 text-gold text-[11px] font-bold uppercase tracking-wider">
-                <i class="fa-solid fa-circle-dot mr-1"></i> Live Client Website
-              </span>
-              <span class="text-xs font-mono text-emerald-400">95+ Lighthouse</span>
+        <!-- Project 2: Roshan Academy Attendance Tracker -->
+        <article data-category="client" class="project-card bento-card bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-sm grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-8 space-y-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold uppercase">Live Client App</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold">70% Admin Time Saved</span>
             </div>
-            <h3 class="text-xl font-bold text-white">Anand Netralaya Clinical Portal</h3>
-            <p class="text-sm text-gray-300 mt-2.5 leading-relaxed">
-              Official production website for Super Specialty Eye Hospital deployed on Vercel. Features responsive doctor directories, specialty eye-care pages, and sub-2-second page loads.
+            <h3 class="text-2xl font-bold">Roshan Academy — Student Attendance Tracker</h3>
+            <p class="text-slate-600 dark:text-zinc-400 text-sm leading-relaxed">
+              Cloud-integrated student attendance management web app built with Tailwind CSS, JavaScript, and Cloud Firestore—digitizing daily attendance records for <strong class="text-slate-900 dark:text-white">100+ students</strong>.
             </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between flex-wrap gap-3">
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-gray-300">
-              <span class="px-2.5 py-1 rounded-md bg-dark border border-white/10">HTML5</span>
-              <span class="px-2.5 py-1 rounded-md bg-dark border border-white/10">CSS3</span>
-              <span class="px-2.5 py-1 rounded-md bg-dark border border-white/10">Vercel</span>
+            <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Cloud Firestore</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Tailwind CSS</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">JavaScript (ES6+)</span>
             </div>
-            <div class="flex items-center gap-4">
-              <button onclick="openCaseStudy('anand')" class="text-xs font-bold text-gray-300 hover:text-gold">Case Study</button>
-              <a href="https://anandnetralaya.in" target="_blank" rel="noopener" class="text-xs font-bold text-gold hover:underline">
-                Live Site <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+          </div>
+          <div class="md:col-span-4 flex flex-wrap md:justify-end gap-2.5">
+            <button onclick="openModal('attendance')" class="px-4 py-3 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold text-xs hover:border-indigo-500 transition">
+              Architecture
+            </button>
+            <a href="https://rj7281.github.io/Roshan-Academy---Attendance-Tracker/" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition">
+              Open Live App <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3: Roshan Academy MCQ Quiz App -->
+        <article data-category="client" class="project-card bento-card bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-sm grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-8 space-y-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold uppercase">Live Client App</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold">Automated MCQ Grading</span>
+            </div>
+            <h3 class="text-2xl font-bold">Roshan Academy — Online MCQ Quiz Portal</h3>
+            <p class="text-slate-600 dark:text-zinc-400 text-sm leading-relaxed">
+              Interactive timed MCQ assessment platform built for Roshan Academy students with automated score evaluation, instant result feedback, and cloud database storage.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">JavaScript (ES6+)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Tailwind CSS</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Cloud Firestore</span>
+            </div>
+          </div>
+          <div class="md:col-span-4 flex flex-wrap md:justify-end gap-2.5">
+            <button onclick="openModal('quiz')" class="px-4 py-3 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold text-xs hover:border-indigo-500 transition">
+              Architecture
+            </button>
+            <a href="https://rj7281.github.io/roshan-academy-quiz/" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition">
+              Open Live Quiz <i class="fa-solid fa-arrow-up-right-from-square ml-1.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Secondary 2-Column Grid for UI Projects -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <article data-category="ui" class="project-card bento-card bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 dark:bg-zinc-800 text-xs font-semibold">Interactive Audio UI</span>
+              <h3 class="text-xl font-bold">Climate Switchable Radio</h3>
+              <p class="text-slate-600 dark:text-zinc-400 text-sm leading-relaxed">
+                Web audio player featuring dynamic UI theme switching across 3 seasonal modes (Summer, Rainy, Winter) with synchronized CSS and JavaScript animations.
+              </p>
+            </div>
+            <div class="pt-5 mt-5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-500">HTML5 • CSS3 • JS</span>
+              <a href="https://github.com/RJ7281" target="_blank" rel="noopener" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                GitHub <i class="fa-solid fa-arrow-right ml-1"></i>
               </a>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Project 3 -->
-        <article data-category="ui" class="project-card spotlight-card bg-surface border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-[11px] font-bold uppercase tracking-wider">Interactive UI</span>
-              <span class="text-xs font-mono text-gray-400">3 Seasonal Themes</span>
+          <article data-category="ui" class="project-card bento-card bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 dark:bg-zinc-800 text-xs font-semibold">Responsive Web UI</span>
+              <h3 class="text-xl font-bold">E-Learning Marketplace UI (Udemy Clone)</h3>
+              <p class="text-slate-600 dark:text-zinc-400 text-sm leading-relaxed">
+                Responsive course catalog featuring 12+ interactive course cards, category filtering layouts, and modular navigation components.
+              </p>
             </div>
-            <h3 class="text-xl font-bold text-white">Climate Switchable Radio</h3>
-            <p class="text-sm text-gray-300 mt-2.5 leading-relaxed">
-              Interactive web audio interface featuring real-time UI theme switching across Summer, Rainy, and Winter modes paired with synchronized custom CSS/JS animations.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between flex-wrap gap-3">
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-gray-300">
-              <span class="px-2.5 py-1 rounded-md bg-dark border border-white/10">HTML5</span>
-              <span class="px-2.5 py-1 rounded-md bg-dark border border-white/10">CSS3</span>
-              <span class="px-2.5 py-1 rounded-md bg-dark border border-white/10">JavaScript</span>
+            <div class="pt-5 mt-5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-500">HTML5 • CSS3 • JS</span>
+              <a href="https://github.com/RJ7281" target="_blank" rel="noopener" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                GitHub <i class="fa-solid fa-arrow-right ml-1"></i>
+              </a>
             </div>
-            <a href="https://github.com/RJ7281" target="_blank" rel="noopener" class="text-xs font-bold text-gold hover:underline">
-              GitHub <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article data-category="ui" class="project-card spotlight-card bg-surface border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-[11px] font-bold uppercase tracking-wider">Responsive Frontend</span>
-              <span class="text-xs font-mono text-gray-400">12+ Course Cards</span>
-            </div>
-            <h3 class="text-xl font-bold text-white">E-Learning Marketplace UI (Udemy Clone)</h3>
-            <p class="text-sm text-gray-300 mt-2.5 leading-relaxed">
-              Responsive online learning marketplace interface featuring 12+ structured course cards, category filtering layouts, and modular navigation components.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between flex-wrap gap-3">
-            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-gray-300">
-              <span class="px-2.5 py-1 rounded-md bg-dark border border-white/10">HTML5</span>
-              <span class="px-2.5 py-1 rounded-md bg-dark border border-white/10">CSS3</span>
-              <span class="px-2.5 py-1 rounded-md bg-dark border border-white/10">JavaScript</span>
-            </div>
-            <a href="https://github.com/RJ7281" target="_blank" rel="noopener" class="text-xs font-bold text-gold hover:underline">
-              GitHub <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-            </a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK EXPERIENCE SECTION -->
-  <section id="experience" class="py-20 border-t border-white/5 reveal">
-    <div class="max-w-6xl mx-auto px-5">
-      <div class="mb-12">
-        <span class="text-xs font-mono uppercase tracking-widest text-gold">03. Career Timeline</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Work <span class="text-gold">Experience</span></h2>
-      </div>
-
-      <div class="relative border-l-2 border-white/10 ml-3 space-y-10">
-        <!-- Role 1 -->
-        <div class="relative pl-8">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gold ring-4 ring-dark"></span>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h3 class="text-lg font-bold text-white">Freelance Full-Stack Web Developer <span class="text-gray-400 font-normal">| Remote</span></h3>
-            <span class="text-xs font-mono font-semibold text-gold">Mar 2025 – Present</span>
-          </div>
-          <ul class="mt-2.5 space-y-1.5 text-sm text-gray-300 list-disc pl-4">
-            <li>Launched the official live web portal for <strong class="text-white">Anand Netralaya (Super Specialty Eye Hospital)</strong> via GitHub and Vercel, achieving a <strong class="text-gold">95+ Lighthouse score</strong>.</li>
-            <li>Delivered the primary website and cloud-backed <strong class="text-white">MCQ Quiz &amp; Student Attendance App</strong> (Cloud Firestore) for <strong class="text-white">Roshan Academy</strong>, digitizing records for <strong class="text-gold">100+ students</strong>.</li>
-          </ul>
-        </div>
-
-        <!-- Role 2 -->
-        <div class="relative pl-8">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gold ring-4 ring-dark"></span>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h3 class="text-lg font-bold text-white">Front-End Developer Intern <span class="text-gray-400 font-normal">| Techplement</span></h3>
-            <span class="text-xs font-mono font-semibold text-gray-400">Mar 2024 – Mar 2025</span>
-          </div>
-          <ul class="mt-2.5 space-y-1.5 text-sm text-gray-300 list-disc pl-4">
-            <li>Engineered <strong class="text-white">10+ mobile-first interfaces</strong> using HTML5, CSS3, and JavaScript with cross-browser compatibility.</li>
-            <li>Constructed modular UI components that accelerated front-end delivery turnaround by <strong class="text-gold">25%</strong> and resolved <strong class="text-gold">30+ UI defects</strong> across bi-weekly Agile sprints.</li>
-          </ul>
-        </div>
-
-        <!-- Role 3 -->
-        <div class="relative pl-8">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gold ring-4 ring-dark"></span>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <h3 class="text-lg font-bold text-white">Full-Stack Developer Intern <span class="text-gray-400 font-normal">| Business Web Solutions</span></h3>
-            <span class="text-xs font-mono font-semibold text-gray-400">Dec 2023 – Mar 2024</span>
-          </div>
-          <ul class="mt-2.5 space-y-1.5 text-sm text-gray-300 list-disc pl-4">
-            <li>Structured relational database schemas and CRUD API endpoints, supporting a <strong class="text-gold">30% increase</strong> in active user listings.</li>
-            <li>Integrated an automated validation pipeline cutting database entry errors by <strong class="text-gold">40%</strong> and co-developed an ad module lifting user views by <strong class="text-gold">20%</strong>.</li>
-          </ul>
+          </article>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EDUCATION SECTION -->
-  <section id="education" class="py-20 border-t border-white/5 reveal">
-    <div class="max-w-6xl mx-auto px-5">
-      <div class="mb-10">
-        <span class="text-xs font-mono uppercase tracking-widest text-gold">04. Qualifications</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Academic <span class="text-gold">Education</span></h2>
-      </div>
+  <!-- EXPERIENCE & SKILLS SPLIT SECTION -->
+  <section id="experience" class="py-20 border-t border-slate-200/80 dark:border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-12 gap-12">
+      <!-- Experience Column (7 cols) -->
+      <div class="lg:col-span-7">
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Career Path</span>
+        <h2 class="text-3xl font-extrabold mt-1 mb-8">Work Experience</h2>
 
-      <div class="grid sm:grid-cols-2 gap-5">
-        <div class="spotlight-card bg-surface border border-gold/30 rounded-2xl p-6">
-          <span class="text-xs font-mono font-bold text-gold">2026 – Present (First Year – Pursuing)</span>
-          <h3 class="text-lg font-bold text-white mt-1">M.Sc. Computer Science</h3>
-          <p class="text-xs text-gray-400 mt-1">University of Mumbai (CDOE), Mumbai</p>
-        </div>
-
-        <div class="spotlight-card bg-surface border border-white/10 rounded-2xl p-6">
-          <span class="text-xs font-mono font-bold text-gold">2021 – 2024</span>
-          <h3 class="text-lg font-bold text-white mt-1">B.Sc. Computer Science</h3>
-          <p class="text-xs text-gray-400 mt-1">Sangai International University, Manipur</p>
-        </div>
-
-        <div class="spotlight-card bg-surface border border-white/10 rounded-2xl p-6">
-          <span class="text-xs font-mono font-bold text-gold">May 2021</span>
-          <h3 class="text-lg font-bold text-white mt-1">Diploma in Pharmacy (D.Pharm)</h3>
-          <p class="text-xs text-gray-400 mt-1">Karnataka University, Karnataka</p>
-        </div>
-
-        <div class="spotlight-card bg-surface border border-white/10 rounded-2xl p-6">
-          <span class="text-xs font-mono font-bold text-gold">May 2017 &amp; May 2015</span>
-          <h3 class="text-lg font-bold text-white mt-1">HSC (Computer Science) &amp; SSC</h3>
-          <p class="text-xs text-gray-400 mt-1">Maharashtra State Board, Mumbai</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT SECTION -->
-  <section id="contact" class="py-20 border-t border-white/5 reveal">
-    <div class="max-w-6xl mx-auto px-5">
-      <div class="mb-10">
-        <span class="text-xs font-mono uppercase tracking-widest text-gold">05. Get In Touch</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Let's build something <span class="text-gold">together.</span></h2>
-      </div>
-
-      <div class="grid md:grid-cols-12 gap-6">
-        <div class="md:col-span-5 space-y-4">
-          <div class="spotlight-card bg-surface border border-white/10 rounded-2xl p-5 flex items-center gap-4">
-            <div class="w-11 h-11 rounded-xl bg-gold/10 text-gold flex items-center justify-center text-lg shrink-0">
-              <i class="fa-solid fa-location-dot"></i>
+        <div class="space-y-6">
+          <div class="bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold">Freelance Full-Stack Web Developer</h3>
+              <span class="px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-semibold">Mar 2025 – Present</span>
             </div>
+            <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Self-Employed / Remote</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-zinc-300 list-disc pl-4">
+              <li>Launched the official live web portal for <strong>Anand Netralaya</strong> via GitHub and Vercel (95+ Lighthouse score).</li>
+              <li>Delivered the cloud-backed <strong>MCQ Quiz &amp; Attendance Tracker</strong> apps for <strong>Roshan Academy</strong> (100+ students).</li>
+            </ul>
+          </div>
+
+          <div class="bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold">Front-End Developer Intern — Techplement</h3>
+              <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">Mar 2024 – Mar 2025</span>
+            </div>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-zinc-300 list-disc pl-4">
+              <li>Engineered 10+ mobile-first interfaces using HTML5, CSS3, and JavaScript with cross-browser compatibility.</li>
+              <li>Built modular UI components accelerating turnaround by 25% and resolved 30+ UI defects across Agile sprints.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-bold">Full-Stack Developer Intern — Business Web Solutions</h3>
+              <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">Dec 2023 – Mar 2024</span>
+            </div>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-zinc-300 list-disc pl-4">
+              <li>Structured database schemas and CRUD API endpoints, supporting a 30% increase in active user listings.</li>
+              <li>Integrated automated data validation pipelines cutting entry errors by 40% and lifting ad views by 20%.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills & Education Column (5 cols) -->
+      <div id="skills" class="lg:col-span-5 space-y-10">
+        <div>
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Tech Matrix</span>
+          <h2 class="text-3xl font-extrabold mt-1 mb-6">Skills &amp; Tools</h2>
+
+          <div class="bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-5">
             <div>
-              <p class="text-xs text-gray-400">Location</p>
-              <p class="text-sm font-bold text-white">Virar, Maharashtra, India</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Frontend</p>
+              <div class="flex flex-wrap gap-1.5 text-xs font-medium">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">React.js</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">JavaScript (ES6+)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Tailwind CSS</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">HTML5</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">CSS3</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Bootstrap</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">jQuery</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Backend &amp; Databases</p>
+              <div class="flex flex-wrap gap-1.5 text-xs font-medium">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Node.js</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Cloud Firestore</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Firebase</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">SQLite</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">RESTful APIs</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tools &amp; Deployment</p>
+              <div class="flex flex-wrap gap-1.5 text-xs font-medium">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Git &amp; GitHub</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Vercel</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">VS Code</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-zinc-800">Performance Tuning</span>
+              </div>
             </div>
           </div>
+        </div>
 
-          <a href="tel:+918767997515" class="spotlight-card bg-surface border border-white/10 hover:border-gold rounded-2xl p-5 flex items-center gap-4 transition">
-            <div class="w-11 h-11 rounded-xl bg-gold/10 text-gold flex items-center justify-center text-lg shrink-0">
-              <i class="fa-solid fa-phone"></i>
-            </div>
+        <div id="education">
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Academics</span>
+          <h2 class="text-2xl font-extrabold mt-1 mb-4">Education</h2>
+          <div class="bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4 text-sm">
             <div>
-              <p class="text-xs text-gray-400">Phone / WhatsApp</p>
-              <p class="text-sm font-bold text-white">+91 8767997515</p>
+              <p class="font-bold">M.Sc. Computer Science (1st Year – Pursuing)</p>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">University of Mumbai (CDOE) • 2026 – Present</p>
             </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-zinc-800">
+              <p class="font-bold">B.Sc. Computer Science</p>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">Sangai International University, Manipur • 2021 – 2024</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-zinc-800">
+              <p class="font-bold">Diploma in Pharmacy (D.Pharm)</p>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">Karnataka University • May 2021</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-zinc-800">
+              <p class="font-bold">HSC (Computer Science) &amp; SSC</p>
+              <p class="text-xs text-slate-500 dark:text-zinc-400">Maharashtra State Board • May 2017 &amp; May 2015</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA CARD -->
+  <section id="contact" class="py-20 border-t border-slate-200/80 dark:border-zinc-800/80">
+    <div class="max-w-4xl mx-auto px-5">
+      <div class="bg-slate-900 dark:bg-zinc-900 text-white rounded-3xl p-8 sm:p-12 text-center space-y-5 shadow-xl">
+        <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-mono">Available for Immediate Joining</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">Ready to collaborate on your next web project?</h2>
+        <p class="text-slate-400 text-sm max-w-xl mx-auto">
+          Based in Virar, Maharashtra — open to Remote / Work-From-Home Full-Stack &amp; Front-End roles as well as freelance client builds.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <a href="mailto:rkjha7281@gmail.com" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition">
+            <i class="fa-solid fa-envelope mr-2"></i>rkjha7281@gmail.com
           </a>
-
-          <div onclick="copyEmail()" class="cursor-pointer spotlight-card bg-surface border border-white/10 hover:border-gold rounded-2xl p-5 flex items-center justify-between gap-4 transition">
-            <div class="flex items-center gap-4">
-              <div class="w-11 h-11 rounded-xl bg-gold/10 text-gold flex items-center justify-center text-lg shrink-0">
-                <i class="fa-solid fa-envelope"></i>
-              </div>
-              <div>
-                <p class="text-xs text-gray-400">Email (Click to Copy)</p>
-                <p class="text-sm font-bold text-white">rkjha7281@gmail.com</p>
-              </div>
-            </div>
-            <i class="fa-regular fa-copy text-gold"></i>
-          </div>
-        </div>
-
-        <!-- Direct Quick-Message Form (Opens pre-filled email client) -->
-        <form onsubmit="sendMail(event)" class="md:col-span-7 bg-surface border border-white/10 rounded-2xl p-6 space-y-4">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs text-gray-400 mb-1.5">Your Name</label>
-              <input id="sender-name" type="text" required placeholder="Recruiter / Client Name" class="w-full px-4 py-2.5 rounded-xl bg-dark border border-white/10 text-sm text-white focus:border-gold focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs text-gray-400 mb-1.5">Your Email</label>
-              <input id="sender-email" type="email" required placeholder="you@company.com" class="w-full px-4 py-2.5 rounded-xl bg-dark border border-white/10 text-sm text-white focus:border-gold focus:outline-none" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs text-gray-400 mb-1.5">Message</label>
-            <textarea id="sender-msg" rows="3" required placeholder="Hi Rohit, we'd love to discuss a Full-Stack Developer role / project..." class="w-full px-4 py-2.5 rounded-xl bg-dark border border-white/10 text-sm text-white focus:border-gold focus:outline-none"></textarea>
-          </div>
-          <button type="submit" class="px-6 py-3 rounded-xl bg-gold text-black font-bold text-xs sm:text-sm hover:bg-goldHover transition">
-            Send Message <i class="fa-solid fa-paper-plane ml-1.5"></i>
+          <button onclick="copyEmail()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition">
+            <i class="fa-regular fa-copy mr-1.5"></i>Copy Email
           </button>
-        </form>
+          <a href="tel:+918767997515" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition">
+            <i class="fa-solid fa-phone mr-1.5"></i>+91 8767997515
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="py-8 border-t border-white/10">
-    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-      <p>&copy; <span id="year"></span> Rohit Jha. All rights reserved.</p>
+  <footer class="py-8 border-t border-slate-200/80 dark:border-zinc-800/80 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; <span id="year"></span> Rohit Jha. Built with Tailwind CSS.</p>
       <div class="flex items-center gap-5">
-        <a href="https://github.com/RJ7281" target="_blank" rel="noopener" class="hover:text-gold transition">GitHub</a>
-        <a href="https://linkedin.com/in/rohit-jha7281" target="_blank" rel="noopener" class="hover:text-gold transition">LinkedIn</a>
-        <a href="mailto:rkjha7281@gmail.com" class="hover:text-gold transition">Email</a>
+        <a href="https://github.com/RJ7281" target="_blank" rel="noopener" class="hover:text-indigo-600 transition">GitHub</a>
+        <a href="https://linkedin.com/in/rohit-jha7281" target="_blank" rel="noopener" class="hover:text-indigo-600 transition">LinkedIn</a>
+        <a href="Rohit_Jha_ATS_Resume.pdf" download class="hover:text-indigo-600 transition">Resume</a>
       </div>
     </div>
   </footer>
 
-  <!-- CASE STUDY MODAL -->
-  <div id="case-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-surface border border-gold/40 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-4">
+  <!-- ARCHITECTURE MODAL -->
+  <div id="arch-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
-        <span class="px-3 py-1 rounded-full bg-gold/15 text-gold text-[11px] font-bold uppercase">Project Architecture</span>
-        <button onclick="closeCaseStudy()" class="w-8 h-8 rounded-lg bg-dark text-gray-400 hover:text-white flex items-center justify-center">
+        <span class="text-xs font-mono font-bold uppercase text-indigo-600 dark:text-indigo-400">System Architecture</span>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-zinc-800 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <h3 id="modal-title" class="text-2xl font-bold text-white"></h3>
-      <p id="modal-desc" class="text-sm text-gray-300 leading-relaxed"></p>
-      <div class="p-4 rounded-xl bg-dark border border-white/10 space-y-2 text-xs">
-        <p class="text-gold font-bold uppercase">Key Engineering Highlights</p>
-        <ul id="modal-points" class="space-y-1.5 text-gray-300 list-disc pl-4"></ul>
-      </div>
-      <div class="flex justify-end gap-3 pt-2">
-        <button onclick="closeCaseStudy()" class="px-4 py-2 rounded-lg bg-gold text-black font-bold text-xs">Close</button>
+      <h3 id="modal-title" class="text-xl font-bold"></h3>
+      <p id="modal-desc" class="text-sm text-slate-600 dark:text-zinc-400"></p>
+      <ul id="modal-list" class="space-y-2 text-xs text-slate-700 dark:text-zinc-300 list-disc pl-4"></ul>
+      <div class="pt-2 flex justify-end">
+        <a id="modal-live-link" href="#" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition">
+          Open Live Project <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-gold text-black font-bold text-xs shadow-2xl">
-    Copied rkjha7281@gmail.com to clipboard!
+  <!-- COMMAND PALETTE (CTRL+K) -->
+  <div id="cmd-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-start justify-center pt-24 p-4">
+    <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-4 shadow-2xl space-y-2">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-zinc-800">
+        <span class="text-xs font-mono text-slate-400">Quick Navigation</span>
+        <button onclick="toggleCmd()" class="text-xs text-slate-400 hover:text-slate-900 dark:hover:text-white">ESC</button>
+      </div>
+      <a href="#projects" onclick="toggleCmd()" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">🚀 View Featured Projects</a>
+      <a href="https://anand-netralaya-henna.vercel.app/" target="_blank" rel="noopener" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">🏥 Anand Netralaya Live Site</a>
+      <a href="https://rj7281.github.io/Roshan-Academy---Attendance-Tracker/" target="_blank" rel="noopener" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">📋 Roshan Academy Attendance App</a>
+      <a href="https://rj7281.github.io/roshan-academy-quiz/" target="_blank" rel="noopener" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">📝 Roshan Academy MCQ Quiz App</a>
+      <a href="Rohit_Jha_ATS_Resume.pdf" download onclick="toggleCmd()" class="block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">📄 Download ATS Resume</a>
+      <button onclick="copyEmail(); toggleCmd();" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-sm">📋 Copy Email (rkjha7281@gmail.com)</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-black font-semibold text-xs shadow-xl">
+    Copied rkjha7281@gmail.com!
   </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // 1. Live Terminal Animation
-    const terminalLines = [
-      { text: '$ rohit run fullstack-pipeline', color: 'text-white font-semibold' },
-      { text: '> stack   React.js • Tailwind • Node.js • Firestore', color: 'text-gray-400' },
-      { text: '> client  Anand Netralaya Portal (95+ Lighthouse)', color: 'text-gold' },
-      { text: '> client  Roshan Academy Tracker (100+ students)', color: 'text-gold' },
-      { text: '✓ status  Ready for Remote / Full-Stack Roles', color: 'text-emerald-400 font-semibold' }
-    ];
-    const termEl = document.getElementById('terminal-output');
-    let lineIndex = 0;
-    function renderTerminal() {
-      if (lineIndex < terminalLines.length) {
-        const div = document.createElement('div');
-        div.className = terminalLines[lineIndex].color;
-        div.textContent = terminalLines[lineIndex].text;
-        termEl.appendChild(div);
-        lineIndex++;
-        setTimeout(renderTerminal, 450);
-      }
+    // Theme Toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      html.classList.toggle('dark');
+      icon.className = html.classList.contains('dark') ? 'fa-solid fa-sun text-sm text-amber-400' : 'fa-solid fa-moon text-sm';
     }
-    renderTerminal();
 
-    // 2. Spotlight Cursor Effect on Cards
-    document.querySelectorAll('.spotlight-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--y', `${e.clientY - rect.top}px`);
-      });
+    // Command Palette
+    function toggleCmd() {
+      document.getElementById('cmd-modal').classList.toggle('hidden');
+    }
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCmd();
+      } else if (e.key === 'Escape') {
+        document.getElementById('cmd-modal').classList.add('hidden');
+        closeModal();
+      }
     });
 
-    // 3. Scroll Reveal Observer
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // 4. Project Filter
-    function filterProjects(category, btn) {
+    // Project Filter
+    function filterProjects(cat, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.remove('bg-gold', 'text-black', 'font-bold');
-        b.classList.add('bg-surface', 'text-gray-300', 'border', 'border-white/10', 'font-medium');
+        b.classList.remove('bg-indigo-600', 'text-white', 'font-semibold');
+        b.classList.add('bg-white', 'dark:bg-zinc-900', 'border', 'border-slate-200', 'dark:border-zinc-800', 'text-slate-600', 'dark:text-zinc-300');
       });
-      btn.classList.add('bg-gold', 'text-black', 'font-bold');
-      btn.classList.remove('bg-surface', 'text-gray-300', 'border', 'border-white/10', 'font-medium');
+      btn.classList.add('bg-indigo-600', 'text-white', 'font-semibold');
+      btn.classList.remove('bg-white', 'dark:bg-zinc-900', 'border', 'border-slate-200', 'dark:border-zinc-800', 'text-slate-600', 'dark:text-zinc-300');
 
       document.querySelectorAll('.project-card').forEach(card => {
-        card.classList.toggle('hidden', !(category === 'all' || card.dataset.category === category));
+        card.classList.toggle('hidden', !(cat === 'all' || card.dataset.category === cat));
       });
     }
 
-    // 5. Case Study Modal
-    const caseData = {
-      roshan: {
-        title: 'Roshan Academy Tracker — MCQ & Attendance Portal',
-        desc: 'Designed and deployed a cloud-backed educational web application for Roshan Academy to replace paper attendance registers and manual test grading.',
-        points: [
-          'Real-time student attendance logging and history synced via Cloud Firestore.',
-          'Interactive timed MCQ quiz module with instant automated score calculation.',
-          'Digitized academic records for 100+ students, cutting administrative tracking time by 70%.'
-        ]
-      },
+    // Modal Data with Live Links
+    const archData = {
       anand: {
         title: 'Anand Netralaya Clinical Web Portal',
-        desc: 'Built and deployed the official digital presence for Anand Netralaya (Super Specialty Eye Hospital) using semantic HTML5, modern CSS3, JavaScript, and Vercel.',
-        points: [
-          'Responsive doctor directories, specialty eye-care service pages, and patient inquiry workflows.',
-          'Optimized images and asset delivery achieving sub-2-second load times and a 95+ Lighthouse score.',
-          'Continuous deployment pipeline managed via GitHub and Vercel.'
+        desc: 'Production healthcare website for Super Specialty Eye Hospital deployed on Vercel.',
+        url: 'https://anand-netralaya-henna.vercel.app/',
+        items: [
+          'Responsive clinical specialty pages, doctor directories, and patient contact flows.',
+          'Optimized images and asset delivery achieving sub-2-second load times and 95+ Lighthouse score.',
+          'Automated CI/CD deployment pipeline via GitHub and Vercel.'
+        ]
+      },
+      attendance: {
+        title: 'Roshan Academy — Student Attendance Tracker',
+        desc: 'Cloud-integrated student attendance web application replacing manual attendance registers.',
+        url: 'https://rj7281.github.io/Roshan-Academy---Attendance-Tracker/',
+        items: [
+          'Real-time daily student attendance logging synchronized with Cloud Firestore.',
+          'Instant student status filtering and automated historical record summaries.',
+          'Used for 100+ students, cutting manual administrative tracking overhead by 70%.'
+        ]
+      },
+      quiz: {
+        title: 'Roshan Academy — Online MCQ Quiz Portal',
+        desc: 'Interactive digital assessment web app built for Roshan Academy students.',
+        url: 'https://rj7281.github.io/roshan-academy-quiz/',
+        items: [
+          'Timed MCQ test interface with automated scoring and instant result feedback.',
+          'Responsive mobile-first layout so students can take tests from phones or desktops.',
+          'Cloud-backed submission logging via Cloud Firestore.'
         ]
       }
     };
-    function openCaseStudy(key) {
-      const data = caseData[key];
-      document.getElementById('modal-title').textContent = data.title;
-      document.getElementById('modal-desc').textContent = data.desc;
-      const ul = document.getElementById('modal-points');
-      ul.innerHTML = data.points.map(pt => `<li>${pt}</li>`).join('');
-      document.getElementById('case-modal').classList.remove('hidden');
+    function openModal(key) {
+      document.getElementById('modal-title').textContent = archData[key].title;
+      document.getElementById('modal-desc').textContent = archData[key].desc;
+      document.getElementById('modal-list').innerHTML = archData[key].items.map(i => `<li>${i}</li>`).join('');
+      document.getElementById('modal-live-link').href = archData[key].url;
+      document.getElementById('arch-modal').classList.remove('hidden');
     }
-    function closeCaseStudy() {
-      document.getElementById('case-modal').classList.add('hidden');
+    function closeModal() {
+      document.getElementById('arch-modal').classList.add('hidden');
     }
 
-    // 6. Copy Email Toast
+    // Copy Email
     function copyEmail() {
       navigator.clipboard.writeText('rkjha7281@gmail.com');
-      const toast = document.getElementById('toast');
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 2400);
-    }
-
-    // 7. Quick Mail Form
-    function sendMail(e) {
-      e.preventDefault();
-      const name = document.getElementById('sender-name').value;
-      const email = document.getElementById('sender-email').value;
-      const msg = document.getElementById('sender-msg').value;
-      window.location.href = `mailto:rkjha7281@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg + '\n\nReply to: ' + email)}`;
+      const t = document.getElementById('toast');
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
     }
   </script>
 </body>
